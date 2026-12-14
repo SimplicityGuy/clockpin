@@ -67,7 +67,7 @@ if [ -z "$VERSION" ] || [ "$VERSION" = "matching" ]; then
   # Default: keep the binary in lockstep with the action's own CalVer tag.
   # github.action_ref is the tag/branch/SHA the caller pinned the action to.
   ref="${GITHUB_ACTION_REF:-}"
-  if printf '%s' "$ref" | grep -Eq "$CALVER_RE"; then
+  if grep -Eq "$CALVER_RE" <<< "$ref"; then
     num="${ref#v}"
     echo "Action pinned to ${ref}; installing the matching clockpin ${num}."
   else

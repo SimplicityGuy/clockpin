@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           version="${GITHUB_REF_NAME}"
-          if ! printf '%s' "$version" | grep -Eq '^[0-9]{4}\.[0-9]{1,2}\.[0-9]+$'; then
+          if ! grep -Eq '^[0-9]{4}\.[0-9]{1,2}\.[0-9]+$' <<< "$version"; then
             echo "::error::tag '${GITHUB_REF_NAME}' is not CalVer (YYYY.MM.MICRO)"
             exit 1
           fi
